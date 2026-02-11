@@ -1,98 +1,195 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import HabitEditForm from "@/components/Habit/HabitEditionForm";
+import HabitList from "@/components/Home/HabitList";
+import HomeHeader from "@/components/Home/HomeHeader";
+import Streak from "@/components/Home/Streak";
+import AddHabitModal, { HabitType } from "@/components/Modals/AddHabitModal";
+import MeasurableHabitView from "@/components/Modals/MeasurableHabitView";
+import { SettingsModal } from "@/components/Modals/SettingsModal";
+import YesNoHabitView from "@/components/Modals/YesNoHabitView";
+import { useHabits } from "@/hooks/useHabits";
+import { useNotifications } from "@/hooks/useNotifications";
+import { useState } from "react";
+import {
+  ActivityIndicator,
+  Modal,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import ConfettiCannon from "react-native-confetti-cannon";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const [showAddHabit, setShowAddHabit] = useState(false);
+  const [habitType, setHabitType] = useState<HabitType | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
+  const [editingHabit, setEditingHabit] = useState<any | null>(null);
+  const [confetti, setConfetti] = useState({
+    active: false,
+    color: "#3b82f6",
+  });
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  const {
+    habits,
+    addHabit,
+    updateHabit,
+    deleteHabit,
+    toggleHabitCompletion,
+    loading,
+    isDarkMode,
+    toggleTheme,
+  } = useHabits();
+
+  const { scheduleHabitReminder } = useNotifications();
+
+  const handleToggleWithCelebration = (id: string) => {
+    const habit = habits.find((h) => h.id === id);
+    const today = new Date().toISOString().split("T")[0];
+    const isNowCompleting =
+      !habit?.completedDates?.includes(today);
+
+    if (isNowCompleting) {
+      setTimeout(() => {
+        setConfetti({
+          active: true,
+          color: habit?.priorityColor || "#3b82f6",
+        });
+      }, 100);
+
+      setTimeout(() => {
+        setConfetti({
+          active: false,
+          color: "#3b82f6",
+        });
+      }, 5000);
+
+      // Optional:
+      // scheduleHabitReminder(habit?.name || "Habit", new Date());
+    }
+
+    toggleHabitCompletion(id);
+  };
+
+  const handleUpdateExistingHabit = async (updatedData: any) => {
+    await updateHabit(updatedData.id, updatedData);
+    setEditingHabit(null);
+  };
+
+  return (
+    <View
+      className={`flex-1 items-center ${
+        isDarkMode ? "bg-slate-950" : "bg-gray-50"
+      }`}
+    >
+      <View className="flex-1 w-full max-w-md">
+        <HomeHeader
+          isDarkMode={isDarkMode}
+          onAddHabitPress={() => setShowAddHabit(true)}
+          onMenuPress={() => setShowSettings(true)}
+        />
+
+        {loading ? (
+          <View className="flex-1 justify-center items-center">
+            <ActivityIndicator size="large" color="#3b82f6" />
+          </View>
+        ) : (
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 40 }}
+          >
+            <View className="px-4">
+              <Streak
+                habits={habits}
+                isDarkMode={isDarkMode}
+              />
+
+              <HabitList
+                habits={habits}
+                isDarkMode={isDarkMode}
+                onDeleteHabit={deleteHabit}
+                onToggleComplete={handleToggleWithCelebration}
+                onEditHabit={(habit: any) =>
+                  setEditingHabit(habit)
+                }
+              />
+            </View>
+          </ScrollView>
+        )}
+      </View>
+
+      <AddHabitModal
+        visible={showAddHabit}
+        onClose={() => setShowAddHabit(false)}
+        isDarkMode={isDarkMode}
+        onSelect={(type) => {
+          setHabitType(type);
+          setShowAddHabit(false);
+        }}
+      />
+
+      {habitType === "yesno" && (
+        <YesNoHabitView
+          visible={true}
+          isDarkMode={isDarkMode}
+          onClose={() => setHabitType(null)}
+          onSave={addHabit}
+        />
+      )}
+
+      {habitType === "measurable" && (
+        <MeasurableHabitView
+          visible={true}
+          isDarkMode={isDarkMode}
+          onClose={() => setHabitType(null)}
+          onSave={addHabit}
+        />
+      )}
+
+      <Modal visible={!!editingHabit} animationType="slide">
+        {editingHabit && (
+          <HabitEditForm
+            habit={editingHabit}
+            isDarkMode={isDarkMode}
+            onSave={handleUpdateExistingHabit}
+            onCancel={() => setEditingHabit(null)}
+          />
+        )}
+      </Modal>
+
+      <SettingsModal
+        visible={showSettings}
+        onClose={() => setShowSettings(false)}
+        isDarkMode={isDarkMode}
+        onToggleDarkMode={toggleTheme}
+        habitCount={habits.length}
+      />
+
+      {confetti.active && (
+        <View
+          style={styles.confettiContainer}
+          pointerEvents="none"
+        >
+          <ConfettiCannon
+            count={50}
+            origin={{ x: 200, y: -20 }}
+            fadeOut={true}
+            fallSpeed={4500}
+            explosionSpeed={800}
+            colors={[
+              confetti.color,
+              isDarkMode ? "#1e293b" : "#ffffff",
+              "#FFD700",
+            ]}
+          />
+        </View>
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  confettiContainer: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 9999,
+    elevation: 10,
   },
 });
