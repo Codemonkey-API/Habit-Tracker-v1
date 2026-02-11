@@ -1,50 +1,53 @@
-# Welcome to your Expo app 👋
+# 🏆 Habit Tracker & Productivity Suite
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**High-Performance React Native Mobile App**
 
-## Get started
+Built to  **track habits** ,  **celebrate wins** , and  **scale like a boss** . 🚀
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 🔒 Tech & Skills Used
 
-2. Start the app
+| Skill / Tool                  | Badge Style                                                                                               |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **React Native**        | `![React Native](https://img.shields.io/badge/React%20Native-18.x-blue?style=for-the-badge&logo=react)` |
+| **TypeScript**          | `![TypeScript](https://img.shields.io/badge/TypeScript-4.9-blue?style=for-the-badge&logo=typescript)`   |
+| **Expo SDK**            | `![Expo](https://img.shields.io/badge/Expo-54.0.0-lightgrey?style=for-the-badge)`                       |
+| **Docker**              | `![Docker](https://img.shields.io/badge/Docker-Containerized-blue?style=for-the-badge&logo=docker)`     |
+| **NativeWind**          | `![NativeWind](https://img.shields.io/badge/NativeWind-Tailwind-yellow?style=for-the-badge)`            |
+| **EAS Build**           | `![EAS Build](https://img.shields.io/badge/EAS-Build-green?style=for-the-badge)`                        |
+| **Confetti Animations** | `![Confetti](https://img.shields.io/badge/Confetti-Celebration-orange?style=for-the-badge)`             |
+| **Persistent Storage**  | `![Storage](https://img.shields.io/badge/Storage-Persistent-purple?style=for-the-badge)`                |
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 🔒 Key Features
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+* **Habit Engine** : `useHabits.ts` handles UI ↔ storage like a pro
+* **Backup System** : Export/import JSON, your habits stay safe 🔐
+* **Settings & Theme** : Dark/Light mode toggle at your fingertips
+* **Celebration Logic** : Confetti bursts for every completed habit 🎉
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 🔒 Dockerized Setup
 
-When you're ready, run:
+<pre class="overflow-visible! px-0!" data-start="1763" data-end="1800"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span>docker-compose up --build
+</span></span></code></div></div></pre>
 
-```bash
-npm run reset-project
-```
+* Installs dependencies automatically
+* Metro Bundler ports mapped
+* **TypeScript errors? Gone.**
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 🔒 Project Structure
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+<pre class="overflow-visible! px-0!" data-start="1937" data-end="2193"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span><span>├── app/           </span><span># Navigation</span><span>
+├── components/    </span><span># UI: Lists, Modals, Headers</span><span>
+├── hooks/         </span><span># useHabits, useBackup, useNotifications</span><span>
+├── styles/        </span><span># Tailwind configs</span><span>
+├── Dockerfile     </span><span># Env parity</span><span>
+└── tsconfig.json  </span><span># Strict TypeScript</span><span>
+</span></span></code></div></div></pre>
+# Habit-Tracker-v1
