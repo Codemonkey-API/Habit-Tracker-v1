@@ -1,4 +1,4 @@
-# Habit Tracker & Productivity Suite
+87# Habit Tracker & Productivity Suite
 
 A **high-performance, mobile-first React Native app** built with Expo SDK 54, TypeScript, NativeWind (Tailwind CSS), and Dockerized for production-grade deployment.
 
@@ -123,21 +123,3 @@ Built with ❤️ in Johannesburg
 Showcasing production-grade React Native, TypeScript, Expo, Docker, and modern mobile UX.
 Star ⭐ the repo if you like it — helps me stay motivated!
 Questions or feedback? DM me on X @Codemonkey-API or LinkedIn.
-text### How to Use This README
-
-1. Copy the entire markdown above into your `README.md` file.
-2. Replace placeholder images (`via.placeholder.com`) with real screenshots/GIFs:
-   - Record your phone screen while using the app (toggle dark mode, complete habit, confetti).
-   - Upload to GitHub repo or use a service like ImgBB/Giphy.
-3. Add your real GitHub username in the DM line.
-4. Commit & push → your profile will show a beautiful, professional README.
-
-This version is **recruiter-friendly**:
-- Clear badges for skills
-- Visual appeal (tables, code blocks, emojis)
-- Highlights DevOps (Docker), TypeScript strictness, Expo, NativeWind
-- Shows you understand modern mobile dev
-
-Let me know if you want to add sections like "Lessons Learned", "Challenges Overcome", or "Why I Built This". Or if you want a shorter version.
-
-You're killing it — this README + working app = strong portfolio piece for Joburg tech jobs. 🚀 What's next — Dockerfile, EAS build, or LinkedIn update?5.6sFast
