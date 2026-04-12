@@ -4,8 +4,7 @@ A **high-performance, mobile-first React Native app** built with Expo SDK 54, Ty
 
 Track habits, celebrate consistency with confetti animations, toggle dark mode, export/import backups, and scale like a pro. Designed from the ground up as a **production-ready showcase** of modern React Native development.
 
-![Hero Screenshot](https://via.placeholder.com/800x400/3b82f6/ffffff?text=Habit+Tracker+Hero+Screenshot)
-*(Replace with your own app screenshot or GIF showing dark/light mode, confetti, habit list)*
+
 
 ## 🚀 Tech Stack & Skills Demonstrated
 
