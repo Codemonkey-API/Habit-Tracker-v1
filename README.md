@@ -98,8 +98,7 @@ Analytics & streaks visualization charts
 i18n support
 EAS Build + OTA updates
 
-📱 Screenshots / Demo
-(Add your own GIFs/screenshots here — phone recordings work best)
+
 
 
 
